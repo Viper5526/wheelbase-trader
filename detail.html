@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vehicle Detail — Wheelbase Trader</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="logo">
+      <span class="logo-icon">⬡</span>
+      <span class="logo-text">Wheelbase<span class="logo-accent">Trader</span></span>
+    </a>
+    <nav class="main-nav">
+      <a href="listings.html?type=cars">Cars</a>
+      <a href="listings.html?type=rvs">RVs</a>
+      <a href="listings.html?type=campervans">Campervans</a>
+      <a href="listings.html?type=evs">EVs</a>
+      <a href="listings.html?type=avs">AVs</a>
+    </nav>
+    <div class="header-actions">
+      <a href="listings.html" class="btn btn-ghost">Browse All</a>
+      <a href="sell.html" class="btn btn-primary">+ Sell Your Vehicle</a>
+    </div>
+    <button class="nav-toggle" onclick="document.getElementById('mobileNav').classList.toggle('open')">☰</button>
+  </div>
+  <div class="mobile-nav" id="mobileNav">
+    <a href="listings.html?type=cars">Cars</a>
+    <a href="listings.html?type=rvs">RVs</a>
+    <a href="listings.html?type=campervans">Campervans</a>
+    <a href="listings.html?type=evs">EVs</a>
+    <a href="listings.html?type=avs">AVs</a>
+    <a href="sell.html" class="mobile-cta">+ Sell Your Vehicle</a>
+  </div>
+</header>
+
+<main id="detailMain"></main>
+
+<!-- FOOTER -->
+<footer class="site-footer" style="margin-top:60px;">
+  <div class="container">
+    <div class="footer-bottom" style="border-top:1px solid rgba(255,255,255,0.1);padding-top:24px;">
+      <p>© 2026 Wheelbase Trader, Inc. All rights reserved.</p>
+      <p><a href="listings.html" style="color:#7eb3ff;">← Back to Listings</a></p>
+    </div>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="main.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const params = new URLSearchParams(window.location.search);
+  const id = parseInt(params.get('id'));
+  const listing = LISTINGS.find(l => l.id === id);
+
+  if (!listing) {
+    document.getElementById('detailMain').innerHTML = `
+      <div style="text-align:center;padding:100px 20px;">
+        <div style="font-size:4rem;margin-bottom:20px;">🔍</div>
+        <h2>Listing Not Found</h2>
+        <p style="color:var(--text-muted);margin:12px 0 24px;">This listing may have been sold or removed.</p>
+        <a href="listings.html" class="btn btn-primary">Browse All Listings</a>
+      </div>`;
+    return;
+  }
+
+  document.title = `${listing.year} ${listing.make} ${listing.model} — Wheelbase Trader`;
+
+  const meta = getTypeMeta(listing.type);
+  const savings = listing.msrp && listing.price < listing.msrp ? listing.msrp - listing.price : 0;
+  const monthly = Math.round(listing.price * 0.018);
+
+  // Build gallery
+  const imgs = listing.images && listing.images.length ? listing.images : [];
+  const mainImg = imgs[0] || '';
+  const thumbs = imgs.map((src, i) =>
+    `<div class="gallery-thumb ${i===0?'active':''}" onclick="setMainImg(this,'${src}')">
+      <img src="${src}" alt="Photo ${i+1}" loading="lazy">
+    </div>`).join('');
+
+  // Build specs list
+  const specRows = [
+    ['Year',        listing.year],
+    ['Make',        listing.make],
+    ['Model',       listing.model],
+    ['Trim',        listing.trim],
+    ['Condition',   listing.condition],
+    ['Mileage',     listing.mileage !== undefined ? formatMileage(listing.mileage) : null],
+    ['Color',       listing.color],
+    ['Engine',      listing.engine],
+    ['Transmission',listing.transmission],
+    ['Drivetrain',  listing.drivetrain],
+    ['Fuel Economy',listing.mpg ? listing.mpg + ' mpg' : listing.mpge ? listing.mpge + ' MPGe' : null],
+    ['Range',       listing.range],
+    ['Charge Time', listing.chargeTime],
+    ['Autonomy',    listing.autonomyLevel],
+    ['VIN',         listing.vin],
+    ['Stock #',     listing.stockNum],
+  ].filter(r => r[1]);
+
+  const specsHtml = specRows.map(([k,v]) =>
+    `<div class="spec-row"><span class="spec-label">${k}</span><span class="spec-value">${v}</span></div>`
+  ).join('');
+
+  // Features
+  const featuresHtml = listing.features
+    ? listing.features.map(f => `<div class="feature-item">${f}</div>`).join('')
+    : '';
+
+  // Badges
+  const badges = [];
+  if (listing.featured) badges.push('<span class="badge badge-featured">⭐ Featured</span>');
+  if (listing.condition === 'New') badges.push('<span class="badge badge-new">New</span>');
+  if (listing.condition === 'Certified Pre-Owned') badges.push('<span class="badge" style="background:#0043ce;color:#fff;">CPO</span>');
+  if (listing.type === 'evs') badges.push('<span class="badge badge-ev">⚡ Electric</span>');
+  if (listing.type === 'avs') badges.push('<span class="badge badge-av">🤖 Autonomous</span>');
+
+  // Specs bar items
+  const barItems = [];
+  if (listing.mileage !== undefined) barItems.push(`<div class="spec-bar-item"><span class="val">${formatMileage(listing.mileage)}</span><span class="lbl">Mileage</span></div>`);
+  if (listing.year) barItems.push(`<div class="spec-bar-item"><span class="val">${listing.year}</span><span class="lbl">Year</span></div>`);
+  if (listing.engine) barItems.push(`<div class="spec-bar-item"><span class="val">${listing.engine}</span><span class="lbl">Engine</span></div>`);
+  if (listing.range) barItems.push(`<div class="spec-bar-item"><span class="val">${listing.range}</span><span class="lbl">Range</span></div>`);
+  if (listing.mpg) barItems.push(`<div class="spec-bar-item"><span class="val">${listing.mpg}</span><span class="lbl">MPG</span></div>`);
+  if (listing.drivetrain) barItems.push(`<div class="spec-bar-item"><span class="val">${listing.drivetrain}</span><span class="lbl">Drive</span></div>`);
+
+  // Seller initials
+  const initials = listing.seller.split(' ').map(w => w[0]).slice(0,2).join('').toUpperCase();
+
+  document.getElementById('detailMain').innerHTML = `
+    <div class="detail-page">
+      <!-- Breadcrumb -->
+      <div class="detail-breadcrumb">
+        <a href="index.html">Home</a> <span>/</span>
+        <a href="listings.html?type=${listing.type}">${meta.label}</a> <span>/</span>
+        <span>${listing.year} ${listing.make} ${listing.model}</span>
+      </div>
+
+      <div class="detail-layout">
+        <!-- LEFT COLUMN -->
+        <div>
+          <!-- Gallery -->
+          <div class="detail-gallery">
+            <div class="gallery-main" id="galleryMain">
+              ${mainImg
+                ? `<img id="mainImg" src="${mainImg}" alt="${listing.year} ${listing.make} ${listing.model}">`
+                : `<div style="width:100%;height:100%;background:#1a1a2e;"></div>`
+              }
+            </div>
+            ${imgs.length > 1 ? `<div class="gallery-thumbs">${thumbs}</div>` : ''}
+          </div>
+
+          <!-- Header -->
+          <div class="detail-header">
+            <div class="detail-type">${meta.icon} ${listing.typeName}</div>
+            <h1 class="detail-title">${listing.year} ${listing.make} ${listing.model}</h1>
+            <div class="detail-subtitle">${listing.trim || ''} · ${listing.color || ''} · ${listing.condition}</div>
+            <div class="detail-badges">${badges.join(' ')}</div>
+          </div>
+
+          <!-- Specs Bar -->
+          <div class="detail-specs-bar">${barItems.join('')}</div>
+
+          <!-- Description -->
+          <div class="detail-section">
+            <h3>About This Vehicle</h3>
+            <p class="description-text">${listing.description || 'No description provided.'}</p>
+          </div>
+
+          <!-- Features -->
+          ${featuresHtml ? `
+          <div class="detail-section">
+            <h3>Features &amp; Options</h3>
+            <div class="features-list">${featuresHtml}</div>
+          </div>` : ''}
+
+          <!-- Specs Table -->
+          <div class="detail-section">
+            <h3>Vehicle Specifications</h3>
+            <div class="specs-grid">${specsHtml}</div>
+          </div>
+
+          <!-- Similar -->
+          <div class="detail-section">
+            <h3>Similar Listings</h3>
+            <div class="listings-grid" id="similarGrid"></div>
+          </div>
+        </div>
+
+        <!-- RIGHT SIDEBAR -->
+        <div>
+          <div class="contact-card">
+            <!-- Price Block -->
+            <div class="price-block">
+              <div class="price-main">${formatPrice(listing.price)}</div>
+              <div class="price-tag-line">
+                ${listing.msrp && listing.msrp > listing.price ? `<span class="msrp">MSRP ${formatPrice(listing.msrp)}</span>` : ''}
+                ${savings ? `<span class="savings">Save ${formatPrice(savings)}</span>` : ''}
+              </div>
+              <div class="price-monthly">Est. <strong>$${monthly.toLocaleString()}/mo</strong> with financing</div>
+
+              <!-- Market value bar -->
+              <div class="market-value-bar">
+                <span class="mv-label">Market Price Analysis</span>
+                <div class="mv-track">
+                  <div class="mv-fill"></div>
+                  <div class="mv-marker" style="left:${savings ? '28%' : '50%'}"></div>
+                </div>
+                <div class="mv-labels">
+                  <span>Below Market</span>
+                  <span>${savings ? '✅ Good Deal' : 'Fair Price'}</span>
+                  <span>Above Market</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="contact-body">
+              <form class="contact-form" onsubmit="submitContact(event)">
+                <div style="font-size:.82rem;font-weight:700;color:var(--text-secondary);margin-bottom:4px;text-transform:uppercase;letter-spacing:.05em;">Contact ${listing.sellerType === 'dealer' ? 'Dealer' : 'Seller'}</div>
+                <input type="text" placeholder="Your Name" required />
+                <input type="email" placeholder="Email Address" required />
+                <input type="tel" placeholder="Phone (optional)" />
+                <textarea rows="3" placeholder="I'm interested in this ${listing.year} ${listing.make} ${listing.model}. Is it still available?"></textarea>
+                <select>
+                  <option>I'm interested — please contact me</option>
+                  <option>I'd like to schedule a test drive</option>
+                  <option>Can you send more photos?</option>
+                  <option>What's your best price?</option>
+                  <option>Is financing available?</option>
+                </select>
+                <button type="submit" class="btn btn-primary btn-full btn-lg">Send Message</button>
+              </form>
+            </div>
+
+            <!-- Seller Info -->
+            <div class="seller-card">
+              <div class="seller-avatar">${initials}</div>
+              <div class="seller-info">
+                <h4>${listing.seller}</h4>
+                <p>${listing.sellerType === 'dealer' ? '🏪 Verified Dealer' : '👤 Private Seller'} · ${listing.location}</p>
+                <div class="seller-rating"><span class="stars">★★★★★</span> <span style="font-weight:700;">4.8</span> <span style="color:var(--text-muted)">(142 reviews)</span></div>
+              </div>
+            </div>
+
+            <!-- Action buttons -->
+            <div class="contact-actions">
+              <a href="tel:+15125550100" class="btn btn-ghost btn-full">📞 Call ${listing.sellerType === 'dealer' ? 'Dealer' : 'Seller'}</a>
+              <button class="btn btn-ghost btn-full" onclick="toggleSave(event, ${listing.id})" id="save-${listing.id}">♡ Save Listing</button>
+              <button class="btn btn-ghost btn-full" onclick="shareListing()">🔗 Share Listing</button>
+            </div>
+
+            <!-- Trust badges -->
+            <div style="padding:12px 20px 16px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;border-top:1px solid var(--border-light);">
+              <span style="font-size:.72rem;color:var(--text-muted);display:flex;align-items:center;gap:4px;">🔒 Secure Messaging</span>
+              <span style="font-size:.72rem;color:var(--text-muted);display:flex;align-items:center;gap:4px;">✅ Verified Listing</span>
+              <span style="font-size:.72rem;color:var(--text-muted);display:flex;align-items:center;gap:4px;">📋 ${listing.views?.toLocaleString() || 0} views</span>
+              <span style="font-size:.72rem;color:var(--text-muted);display:flex;align-items:center;gap:4px;">🕐 Listed ${listing.daysListed} day${listing.daysListed !== 1 ? 's' : ''} ago</span>
+            </div>
+          </div>
+
+          <!-- Report -->
+          <div style="text-align:center;margin-top:12px;">
+            <button style="background:none;border:none;color:var(--text-muted);font-size:.78rem;cursor:pointer;font-family:var(--font);">🚩 Report this listing</button>
+          </div>
+        </div>
+      </div>
+    </div>`;
+
+  // Similar listings
+  const similar = LISTINGS.filter(l => l.id !== listing.id && l.type === listing.type).slice(0, 3);
+  renderGrid('similarGrid', similar);
+});
+
+function setMainImg(thumb, src) {
+  document.getElementById('mainImg').src = src;
+  document.querySelectorAll('.gallery-thumb').forEach(t => t.classList.remove('active'));
+  thumb.classList.add('active');
+}
+
+function submitContact(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector('button[type="submit"]');
+  btn.textContent = '✅ Message Sent!';
+  btn.style.background = 'var(--success)';
+  btn.disabled = true;
+}
+
+function shareListing() {
+  if (navigator.share) {
+    navigator.share({ title: document.title, url: window.location.href });
+  } else {
+    navigator.clipboard.writeText(window.location.href).then(() => alert('Link copied to clipboard!'));
+  }
+}
+</script>
+</body>
+</html>

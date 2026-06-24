@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Search Listings — Wheelbase Trader</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="logo">
+      <span class="logo-icon">⬡</span>
+      <span class="logo-text">Wheelbase<span class="logo-accent">Trader</span></span>
+    </a>
+    <nav class="main-nav">
+      <a href="listings.html?type=cars">Cars</a>
+      <a href="listings.html?type=rvs">RVs</a>
+      <a href="listings.html?type=campervans">Campervans</a>
+      <a href="listings.html?type=evs">EVs</a>
+      <a href="listings.html?type=avs">AVs</a>
+    </nav>
+    <div class="header-actions">
+      <a href="listings.html" class="btn btn-ghost">Browse All</a>
+      <a href="sell.html" class="btn btn-primary">+ Sell Your Vehicle</a>
+    </div>
+    <button class="nav-toggle" onclick="document.getElementById('mobileNav').classList.toggle('open')">☰</button>
+  </div>
+  <div class="mobile-nav" id="mobileNav">
+    <a href="listings.html?type=cars">Cars</a>
+    <a href="listings.html?type=rvs">RVs</a>
+    <a href="listings.html?type=campervans">Campervans</a>
+    <a href="listings.html?type=evs">EVs</a>
+    <a href="listings.html?type=avs">AVs</a>
+    <a href="sell.html" class="mobile-cta">+ Sell Your Vehicle</a>
+  </div>
+</header>
+
+<!-- INLINE SEARCH BAR -->
+<div style="background:var(--bg-dark);padding:16px 0;">
+  <div style="max-width:1280px;margin:0 auto;padding:0 24px;display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;">
+    <div style="flex:2;min-width:160px;">
+      <label style="display:block;font-size:0.72rem;font-weight:700;color:#a8a8a8;margin-bottom:5px;text-transform:uppercase;letter-spacing:.06em;">Make / Model</label>
+      <input id="topSearchMake" type="text" placeholder="e.g. Tesla, Airstream…" style="width:100%;padding:10px 14px;border:1.5px solid #393939;border-radius:var(--radius-md);background:#262626;color:#fff;font-family:var(--font);font-size:.9rem;outline:none;" />
+    </div>
+    <div style="flex:1;min-width:120px;">
+      <label style="display:block;font-size:0.72rem;font-weight:700;color:#a8a8a8;margin-bottom:5px;text-transform:uppercase;letter-spacing:.06em;">Location</label>
+      <input id="topSearchLoc" type="text" placeholder="City or ZIP" style="width:100%;padding:10px 14px;border:1.5px solid #393939;border-radius:var(--radius-md);background:#262626;color:#fff;font-family:var(--font);font-size:.9rem;outline:none;" />
+    </div>
+    <div style="flex:1;min-width:120px;">
+      <label style="display:block;font-size:0.72rem;font-weight:700;color:#a8a8a8;margin-bottom:5px;text-transform:uppercase;letter-spacing:.06em;">Max Price</label>
+      <select id="topSearchPrice" style="width:100%;padding:10px 14px;border:1.5px solid #393939;border-radius:var(--radius-md);background:#262626;color:#fff;font-family:var(--font);font-size:.9rem;outline:none;">
+        <option value="">No Max</option>
+        <option value="25000">$25,000</option>
+        <option value="50000">$50,000</option>
+        <option value="75000">$75,000</option>
+        <option value="100000">$100,000</option>
+        <option value="150000">$150,000</option>
+        <option value="250000">$250,000+</option>
+      </select>
+    </div>
+    <button onclick="applyTopSearch()" style="padding:10px 24px;background:var(--accent);color:#fff;border:none;border-radius:var(--radius-md);font-weight:700;font-size:.9rem;cursor:pointer;font-family:var(--font);">Search</button>
+  </div>
+</div>
+
+<!-- TOP BAR -->
+<div class="listings-topbar">
+  <div class="listings-topbar-inner">
+    <h1 id="listingsTitle">All Vehicles <span class="result-count" id="resultCount"></span></h1>
+    <select class="sort-select" id="sortSelect" onchange="applySort()">
+      <option value="featured">Featured First</option>
+      <option value="newest">Newest Listings</option>
+      <option value="price-asc">Price: Low to High</option>
+      <option value="price-desc">Price: High to Low</option>
+      <option value="mileage-asc">Mileage: Lowest</option>
+      <option value="year-desc">Year: Newest</option>
+    </select>
+    <div class="view-toggle">
+      <button class="view-btn active" id="gridViewBtn" title="Grid view" onclick="setView('grid')">⊞</button>
+      <button class="view-btn" id="listViewBtn" title="List view" onclick="setView('list')">☰</button>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN LAYOUT -->
+<div class="listings-layout">
+  <!-- SIDEBAR FILTERS -->
+  <aside class="filters-sidebar">
+    <div class="filters-header">
+      <h3>Filters</h3>
+      <button class="clear-filters" onclick="clearAllFilters()">Clear All</button>
+    </div>
+
+    <!-- Category -->
+    <div class="filter-group">
+      <button class="filter-group-header" onclick="toggleFilter(this)">
+        Vehicle Type <span class="toggle">▼</span>
+      </button>
+      <div class="filter-body" id="fg-type">
+        <label class="filter-check"><input type="checkbox" name="type" value="cars" onchange="applyFilters()"> Cars <span class="filter-check-count">128,400</span></label>
+        <label class="filter-check"><input type="checkbox" name="type" value="rvs" onchange="applyFilters()"> RVs <span class="filter-check-count">54,200</span></label>
+        <label class="filter-check"><input type="checkbox" name="type" value="campervans" onchange="applyFilters()"> Campervans <span class="filter-check-count">18,900</span></label>
+        <label class="filter-check"><input type="checkbox" name="type" value="evs" onchange="applyFilters()"> Electric Vehicles <span class="filter-check-count">36,700</span></label>
+        <label class="filter-check"><input type="checkbox" name="type" value="avs" onchange="applyFilters()"> Autonomous Vehicles <span class="filter-check-count">12,300</span></label>
+      </div>
+    </div>
+
+    <!-- Condition -->
+    <div class="filter-group">
+      <button class="filter-group-header" onclick="toggleFilter(this)">
+        Condition <span class="toggle">▼</span>
+      </button>
+      <div class="filter-body" id="fg-condition">
+        <label class="filter-check"><input type="checkbox" name="condition" value="New" onchange="applyFilters()"> New</label>
+        <label class="filter-check"><input type="checkbox" name="condition" value="Like New" onchange="applyFilters()"> Like New</label>
+        <label class="filter-check"><input type="checkbox" name="condition" value="Used" onchange="applyFilters()"> Used</label>
+        <label class="filter-check"><input type="checkbox" name="condition" value="Certified Pre-Owned" onchange="applyFilters()"> Certified Pre-Owned</label>
+      </div>
+    </div>
+
+    <!-- Price -->
+    <div class="filter-group">
+      <button class="filter-group-header" onclick="toggleFilter(this)">
+        Price Range <span class="toggle">▼</span>
+      </button>
+      <div class="filter-body" id="fg-price">
+        <div class="price-range">
+          <input type="number" id="priceMin" placeholder="Min $" onchange="applyFilters()" />
+          <span>—</span>
+          <input type="number" id="priceMax" placeholder="Max $" onchange="applyFilters()" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Year -->
+    <div class="filter-group">
+      <button class="filter-group-header" onclick="toggleFilter(this)">
+        Year <span class="toggle">▼</span>
+      </button>
+      <div class="filter-body" id="fg-year">
+        <div class="price-range">
+          <input type="number" id="yearMin" placeholder="From" min="1990" max="2025" onchange="applyFilters()" />
+          <span>—</span>
+          <input type="number" id="yearMax" placeholder="To" min="1990" max="2025" onchange="applyFilters()" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Mileage -->
+    <div class="filter-group">
+      <button class="filter-group-header" onclick="toggleFilter(this)">
+        Max Mileage <span class="toggle">▼</span>
+      </button>
+      <div class="filter-body" id="fg-mileage">
+        <label class="filter-check"><input type="radio" name="mileage" value="10000" onchange="applyFilters()"> Under 10,000 mi</label>
+        <label class="filter-check"><input type="radio" name="mileage" value="25000" onchange="applyFilters()"> Under 25,000 mi</label>
+        <label class="filter-check"><input type="radio" name="mileage" value="50000" onchange="applyFilters()"> Under 50,000 mi</label>
+        <label class="filter-check"><input type="radio" name="mileage" value="75000" onchange="applyFilters()"> Under 75,000 mi</label>
+        <label class="filter-check"><input type="radio" name="mileage" value="" onchange="applyFilters()"> Any Mileage</label>
+      </div>
+    </div>
+
+    <!-- Seller -->
+    <div class="filter-group">
+      <button class="filter-group-header" onclick="toggleFilter(this)">
+        Seller Type <span class="toggle">▼</span>
+      </button>
+      <div class="filter-body" id="fg-seller">
+        <label class="filter-check"><input type="checkbox" name="seller" value="dealer" onchange="applyFilters()"> Dealer</label>
+        <label class="filter-check"><input type="checkbox" name="seller" value="private" onchange="applyFilters()"> Private Seller</label>
+      </div>
+    </div>
+
+    <!-- Make -->
+    <div class="filter-group">
+      <button class="filter-group-header" onclick="toggleFilter(this)">
+        Make <span class="toggle">▼</span>
+      </button>
+      <div class="filter-body" id="fg-make">
+        <input type="text" class="filter-search" placeholder="Search makes…" oninput="filterMakeList(this.value)" />
+        <div id="makeList"></div>
+      </div>
+    </div>
+
+    <button class="apply-filters-btn" onclick="applyFilters()">Apply Filters</button>
+  </aside>
+
+  <!-- RESULTS -->
+  <div class="listings-results">
+    <div class="active-filters" id="activeTags"></div>
+    <div class="listings-grid" id="listingsGrid"></div>
+    <div class="pagination" id="pagination"></div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="site-footer" style="margin-top:60px;">
+  <div class="container">
+    <div class="footer-bottom" style="border-top:1px solid rgba(255,255,255,0.1);padding-top:24px;">
+      <p>© 2026 Wheelbase Trader, Inc. All rights reserved.</p>
+      <p><a href="index.html" style="color:#7eb3ff;">← Back to Home</a></p>
+    </div>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="main.js"></script>
+<script>
+  const params = new URLSearchParams(window.location.search);
+  let activeType = params.get('type') || 'all';
+  let searchQuery = params.get('q') || '';
+  let maxPriceParam = params.get('maxPrice') || '';
+  let currentView = 'grid';
+  let currentPage = 1;
+  const PER_PAGE = 9;
+
+  // Init
+  document.addEventListener('DOMContentLoaded', () => {
+    // Pre-check type filter
+    if (activeType && activeType !== 'all') {
+      const cb = document.querySelector(`input[name="type"][value="${activeType}"]`);
+      if (cb) cb.checked = true;
+    }
+    if (maxPriceParam) document.getElementById('priceMax').value = maxPriceParam;
+    if (searchQuery) document.getElementById('topSearchMake').value = searchQuery;
+
+    buildMakeList();
+    applyFilters();
+
+    // Title
+    const meta = getTypeMeta(activeType);
+    document.title = `${meta.label} for Sale — Wheelbase Trader`;
+  });
+
+  function buildMakeList() {
+    const makes = [...new Set(LISTINGS.map(l => l.make))].sort();
+    document.getElementById('makeList').innerHTML = makes.map(m =>
+      `<label class="filter-check"><input type="checkbox" name="make" value="${m}" onchange="applyFilters()"> ${m}</label>`
+    ).join('');
+  }
+
+  function filterMakeList(q) {
+    document.querySelectorAll('#makeList .filter-check').forEach(el => {
+      el.style.display = el.textContent.toLowerCase().includes(q.toLowerCase()) ? '' : 'none';
+    });
+  }
+
+  function getFilteredListings() {
+    let results = [...LISTINGS];
+
+    // Type
+    const checkedTypes = [...document.querySelectorAll('input[name="type"]:checked')].map(c => c.value);
+    if (checkedTypes.length > 0) results = results.filter(l => checkedTypes.includes(l.type));
+    else if (activeType && activeType !== 'all') results = results.filter(l => l.type === activeType);
+
+    // Condition
+    const checkedConds = [...document.querySelectorAll('input[name="condition"]:checked')].map(c => c.value);
+    if (checkedConds.length > 0) results = results.filter(l => checkedConds.includes(l.condition));
+
+    // Price
+    const pMin = parseFloat(document.getElementById('priceMin').value) || 0;
+    const pMax = parseFloat(document.getElementById('priceMax').value) || Infinity;
+    results = results.filter(l => l.price >= pMin && l.price <= pMax);
+
+    // Year
+    const yMin = parseInt(document.getElementById('yearMin').value) || 0;
+    const yMax = parseInt(document.getElementById('yearMax').value) || 9999;
+    results = results.filter(l => l.year >= yMin && l.year <= yMax);
+
+    // Mileage
+    const maxMil = document.querySelector('input[name="mileage"]:checked');
+    if (maxMil && maxMil.value) results = results.filter(l => (l.mileage || 0) <= parseInt(maxMil.value));
+
+    // Seller
+    const checkedSellers = [...document.querySelectorAll('input[name="seller"]:checked')].map(c => c.value);
+    if (checkedSellers.length > 0) results = results.filter(l => checkedSellers.includes(l.sellerType));
+
+    // Make
+    const checkedMakes = [...document.querySelectorAll('input[name="make"]:checked')].map(c => c.value);
+    if (checkedMakes.length > 0) results = results.filter(l => checkedMakes.includes(l.make));
+
+    // Text search
+    const q = document.getElementById('topSearchMake').value.toLowerCase();
+    if (q) results = results.filter(l =>
+      `${l.year} ${l.make} ${l.model} ${l.trim} ${l.description}`.toLowerCase().includes(q)
+    );
+
+    return results;
+  }
+
+  function applySort() {
+    currentPage = 1;
+    renderResults(getFilteredListings());
+  }
+
+  function applyFilters() {
+    currentPage = 1;
+    renderResults(getFilteredListings());
+    updateActiveTags();
+  }
+
+  function applyTopSearch() {
+    currentPage = 1;
+    applyFilters();
+  }
+
+  function sortListings(listings) {
+    const sort = document.getElementById('sortSelect').value;
+    const arr = [...listings];
+    switch (sort) {
+      case 'featured':     return arr.sort((a,b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
+      case 'newest':       return arr.sort((a,b) => a.daysListed - b.daysListed);
+      case 'price-asc':    return arr.sort((a,b) => a.price - b.price);
+      case 'price-desc':   return arr.sort((a,b) => b.price - a.price);
+      case 'mileage-asc':  return arr.sort((a,b) => (a.mileage||0) - (b.mileage||0));
+      case 'year-desc':    return arr.sort((a,b) => b.year - a.year);
+      default:             return arr;
+    }
+  }
+
+  function renderResults(raw) {
+    const sorted = sortListings(raw);
+    const total = sorted.length;
+    const start = (currentPage - 1) * PER_PAGE;
+    const page = sorted.slice(start, start + PER_PAGE);
+
+    document.getElementById('resultCount').textContent = `(${total.toLocaleString()} results)`;
+
+    const typeMeta = getTypeMeta(activeType);
+    document.getElementById('listingsTitle').innerHTML =
+      `${typeMeta.icon} ${typeMeta.label} for Sale <span class="result-count">(${total.toLocaleString()} results)</span>`;
+
+    const grid = document.getElementById('listingsGrid');
+    renderGrid('listingsGrid', page);
+
+    if (currentView === 'list') {
+      grid.querySelectorAll('.listing-card').forEach(c => c.classList.add('list-view'));
+    }
+
+    renderPagination(total);
+  }
+
+  function renderPagination(total) {
+    const pages = Math.ceil(total / PER_PAGE);
+    const el = document.getElementById('pagination');
+    if (pages <= 1) { el.innerHTML = ''; return; }
+
+    let html = '';
+    if (currentPage > 1) html += `<button class="page-btn wide" onclick="goPage(${currentPage-1})">← Prev</button>`;
+    for (let i = 1; i <= pages; i++) {
+      html += `<button class="page-btn ${i === currentPage ? 'active' : ''}" onclick="goPage(${i})">${i}</button>`;
+    }
+    if (currentPage < pages) html += `<button class="page-btn wide" onclick="goPage(${currentPage+1})">Next →</button>`;
+    el.innerHTML = html;
+  }
+
+  function goPage(p) {
+    currentPage = p;
+    renderResults(getFilteredListings());
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function setView(v) {
+    currentView = v;
+    document.getElementById('gridViewBtn').classList.toggle('active', v === 'grid');
+    document.getElementById('listViewBtn').classList.toggle('active', v === 'list');
+    applyFilters();
+  }
+
+  function toggleFilter(btn) {
+    btn.classList.toggle('collapsed');
+    const body = btn.nextElementSibling;
+    body.classList.toggle('hidden');
+  }
+
+  function clearAllFilters() {
+    document.querySelectorAll('.filters-sidebar input[type="checkbox"], .filters-sidebar input[type="radio"]').forEach(i => i.checked = false);
+    document.getElementById('priceMin').value = '';
+    document.getElementById('priceMax').value = '';
+    document.getElementById('yearMin').value = '';
+    document.getElementById('yearMax').value = '';
+    document.getElementById('topSearchMake').value = '';
+    activeType = 'all';
+    applyFilters();
+  }
+
+  function updateActiveTags() {
+    const tags = [];
+    const q = document.getElementById('topSearchMake').value;
+    if (q) tags.push({ label: `"${q}"`, clear: () => { document.getElementById('topSearchMake').value = ''; applyFilters(); } });
+
+    const pMax = document.getElementById('priceMax').value;
+    if (pMax) tags.push({ label: `Max $${parseInt(pMax).toLocaleString()}`, clear: () => { document.getElementById('priceMax').value = ''; applyFilters(); } });
+
+    document.querySelectorAll('input[name="type"]:checked').forEach(cb => {
+      tags.push({ label: getTypeMeta(cb.value).label, clear: () => { cb.checked = false; applyFilters(); } });
+    });
+    document.querySelectorAll('input[name="make"]:checked').forEach(cb => {
+      tags.push({ label: cb.value, clear: () => { cb.checked = false; applyFilters(); } });
+    });
+    document.querySelectorAll('input[name="condition"]:checked').forEach(cb => {
+      tags.push({ label: cb.value, clear: () => { cb.checked = false; applyFilters(); } });
+    });
+
+    document.getElementById('activeTags').innerHTML = tags.map((t, i) =>
+      `<span class="filter-tag">${t.label} <button onclick="clearTag(${i})">✕</button></span>`
+    ).join('');
+
+    // Store clear fns
+    window._tagClears = tags.map(t => t.clear);
+  }
+
+  function clearTag(i) {
+    if (window._tagClears && window._tagClears[i]) window._tagClears[i]();
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wheelbase Trader — Buy & Sell Cars, RVs, Campervans, EVs & AVs</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="logo">
+      <span class="logo-icon">⬡</span>
+      <span class="logo-text">Wheelbase<span class="logo-accent">Trader</span></span>
+    </a>
+    <nav class="main-nav">
+      <a href="listings.html?type=cars">Cars</a>
+      <a href="listings.html?type=rvs">RVs</a>
+      <a href="listings.html?type=campervans">Campervans</a>
+      <a href="listings.html?type=evs">EVs</a>
+      <a href="listings.html?type=avs">AVs</a>
+    </nav>
+    <div class="header-actions">
+      <a href="listings.html" class="btn btn-ghost">Browse All</a>
+      <a href="sell.html" class="btn btn-primary">+ Sell Your Vehicle</a>
+    </div>
+    <button class="nav-toggle" onclick="toggleMobileNav()">☰</button>
+  </div>
+  <div class="mobile-nav" id="mobileNav">
+    <a href="listings.html?type=cars">Cars</a>
+    <a href="listings.html?type=rvs">RVs</a>
+    <a href="listings.html?type=campervans">Campervans</a>
+    <a href="listings.html?type=evs">EVs</a>
+    <a href="listings.html?type=avs">AVs</a>
+    <a href="listings.html">Browse All</a>
+    <a href="sell.html" class="mobile-cta">+ Sell Your Vehicle</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="hero-gradient"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge">🚀 Over 250,000 vehicles listed</div>
+    <h1 class="hero-title">Find Your Next<br /><span class="hero-highlight">Adventure Machine</span></h1>
+    <p class="hero-sub">Cars, RVs, Campervans, EVs &amp; Autonomous Vehicles — all in one place.</p>
+
+    <!-- SEARCH BOX -->
+    <div class="search-box">
+      <div class="search-tabs">
+        <button class="stab active" data-type="all" onclick="setSearchTab(this,'all')">All Vehicles</button>
+        <button class="stab" data-type="cars" onclick="setSearchTab(this,'cars')">Cars</button>
+        <button class="stab" data-type="rvs" onclick="setSearchTab(this,'rvs')">RVs</button>
+        <button class="stab" data-type="campervans" onclick="setSearchTab(this,'campervans')">Campervans</button>
+        <button class="stab" data-type="evs" onclick="setSearchTab(this,'evs')">EVs</button>
+        <button class="stab" data-type="avs" onclick="setSearchTab(this,'avs')">AVs</button>
+      </div>
+      <div class="search-form">
+        <div class="search-field">
+          <label>Make / Model</label>
+          <input type="text" id="searchMake" placeholder="e.g. Tesla, Airstream, Ford" />
+        </div>
+        <div class="search-field">
+          <label>Location</label>
+          <input type="text" id="searchLocation" placeholder="City, State or ZIP" />
+        </div>
+        <div class="search-field">
+          <label>Max Price</label>
+          <select id="searchPrice">
+            <option value="">No Max</option>
+            <option value="10000">$10,000</option>
+            <option value="25000">$25,000</option>
+            <option value="50000">$50,000</option>
+            <option value="75000">$75,000</option>
+            <option value="100000">$100,000</option>
+            <option value="150000">$150,000</option>
+            <option value="250000">$250,000+</option>
+          </select>
+        </div>
+        <button class="btn btn-search" onclick="doSearch()">Search</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORY CARDS -->
+<section class="categories section">
+  <div class="container">
+    <h2 class="section-title">Shop by Category</h2>
+    <div class="cat-grid">
+      <a href="listings.html?type=cars" class="cat-card cat-cars">
+        <img class="cat-photo" src="https://images.unsplash.com/photo-1555215695-3004980ad54e?w=600&q=80" alt="Cars">
+        <div class="cat-overlay"></div>
+        <div class="cat-info">
+          <h3>Cars</h3>
+          <p>Sedans, SUVs, Trucks &amp; more</p>
+          <span class="cat-count">128,400 listings</span>
+        </div>
+        <div class="cat-arrow">→</div>
+      </a>
+      <a href="listings.html?type=rvs" class="cat-card cat-rvs">
+        <img class="cat-photo" src="https://images.unsplash.com/photo-1574769260058-bc4e1e5f9e05?w=600&q=80" alt="RVs">
+        <div class="cat-overlay"></div>
+        <div class="cat-info">
+          <h3>RVs</h3>
+          <p>Class A, B, C &amp; Fifth Wheels</p>
+          <span class="cat-count">54,200 listings</span>
+        </div>
+        <div class="cat-arrow">→</div>
+      </a>
+      <a href="listings.html?type=campervans" class="cat-card cat-campervans">
+        <img class="cat-photo" src="https://images.unsplash.com/photo-1571987502951-3a6e5e0bf38a?w=600&q=80" alt="Campervans">
+        <div class="cat-overlay"></div>
+        <div class="cat-info">
+          <h3>Campervans</h3>
+          <p>Sprinters, Converted Vans &amp; Skoolies</p>
+          <span class="cat-count">18,900 listings</span>
+        </div>
+        <div class="cat-arrow">→</div>
+      </a>
+      <a href="listings.html?type=evs" class="cat-card cat-evs">
+        <img class="cat-photo" src="https://images.unsplash.com/photo-1617704548623-340376564e68?w=600&q=80" alt="Electric Vehicles">
+        <div class="cat-overlay"></div>
+        <div class="cat-info">
+          <h3>Electric Vehicles</h3>
+          <p>BEV, PHEV &amp; Hydrogen</p>
+          <span class="cat-count">36,700 listings</span>
+        </div>
+        <div class="cat-arrow">→</div>
+      </a>
+      <a href="listings.html?type=avs" class="cat-card cat-avs">
+        <img class="cat-photo" src="https://images.unsplash.com/photo-1560958089-b8a1929cea89?w=600&q=80" alt="Autonomous Vehicles">
+        <div class="cat-overlay"></div>
+        <div class="cat-info">
+          <h3>Autonomous Vehicles</h3>
+          <p>SAE Level 2–5 Capable</p>
+          <span class="cat-count">12,300 listings</span>
+        </div>
+        <div class="cat-arrow">→</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED LISTINGS -->
+<section class="featured section">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Featured Listings</h2>
+      <a href="listings.html" class="see-all">See all listings →</a>
+    </div>
+    <div class="listings-grid" id="featuredGrid"></div>
+  </div>
+</section>
+
+<!-- RECENTLY ADDED -->
+<section class="recent section bg-light">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Just Listed</h2>
+      <a href="listings.html?sort=newest" class="see-all">View newest →</a>
+    </div>
+    <div class="listings-grid" id="recentGrid"></div>
+  </div>
+</section>
+
+<!-- VALUE PROPS -->
+<section class="value-props section">
+  <div class="container">
+    <h2 class="section-title">Why Wheelbase Trader?</h2>
+    <div class="vp-grid">
+      <div class="vp-card">
+        <div class="vp-icon">🔍</div>
+        <h3>Largest Inventory</h3>
+        <p>250,000+ vehicles across every category. Find exactly what you're looking for with our powerful search filters.</p>
+      </div>
+      <div class="vp-card">
+        <div class="vp-icon">🛡️</div>
+        <h3>Verified Listings</h3>
+        <p>Every listing is verified for accuracy. VIN checks, service history, and seller ratings keep you protected.</p>
+      </div>
+      <div class="vp-card">
+        <div class="vp-icon">💰</div>
+        <h3>Market Price Tools</h3>
+        <p>Know if you're getting a fair deal with our real-time market value comparisons and price history data.</p>
+      </div>
+      <div class="vp-card">
+        <div class="vp-icon">📱</div>
+        <h3>Sell in Minutes</h3>
+        <p>List your vehicle in under 5 minutes. Reach millions of serious buyers across the country.</p>
+      </div>
+      <div class="vp-card">
+        <div class="vp-icon">🤝</div>
+        <h3>Dealer &amp; Private</h3>
+        <p>Buy direct from private owners or shop certified dealer inventory — all in the same search.</p>
+      </div>
+      <div class="vp-card">
+        <div class="vp-icon">⚡</div>
+        <h3>EV Specialist Tools</h3>
+        <p>Battery health reports, charging network maps, and range calculators built specifically for EV buyers.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SELL CTA BANNER -->
+<section class="sell-banner">
+  <div class="container">
+    <div class="sell-banner-inner">
+      <div class="sell-banner-text">
+        <h2>Ready to sell your vehicle?</h2>
+        <p>List in minutes. Reach 4M+ monthly buyers. No hidden fees.</p>
+      </div>
+      <div class="sell-banner-actions">
+        <a href="sell.html" class="btn btn-white">Get Started Free</a>
+        <a href="sell.html#pricing" class="btn btn-outline-white">View Pricing</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- POPULAR SEARCHES -->
+<section class="popular-searches section bg-light">
+  <div class="container">
+    <h2 class="section-title">Popular Searches</h2>
+    <div class="tag-cloud">
+      <a href="listings.html?q=Tesla+Model+3">Tesla Model 3</a>
+      <a href="listings.html?q=Airstream+Bambi">Airstream Bambi</a>
+      <a href="listings.html?q=Ford+F-150+Lightning">Ford F-150 Lightning</a>
+      <a href="listings.html?q=Rivian+R1T">Rivian R1T</a>
+      <a href="listings.html?q=Class+A+Diesel">Class A Diesel</a>
+      <a href="listings.html?q=Sprinter+Van">Sprinter Campervan</a>
+      <a href="listings.html?q=Toyota+Tacoma">Toyota Tacoma</a>
+      <a href="listings.html?q=Winnebago+Solis">Winnebago Solis</a>
+      <a href="listings.html?q=Waymo+Jaguar">Waymo Jaguar I-PACE</a>
+      <a href="listings.html?q=RAM+ProMaster">RAM ProMaster</a>
+      <a href="listings.html?q=Chevy+Colorado">Chevy Colorado</a>
+      <a href="listings.html?q=BMW+iX">BMW iX</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo logo-light">
+          <span class="logo-icon">⬡</span>
+          <span class="logo-text">Wheelbase<span class="logo-accent">Trader</span></span>
+        </a>
+        <p>The premier marketplace for cars, RVs, campervans, EVs, and autonomous vehicles.</p>
+        <div class="footer-social">
+          <a href="#" title="Twitter">𝕏</a>
+          <a href="#" title="Facebook">f</a>
+          <a href="#" title="Instagram">◎</a>
+          <a href="#" title="YouTube">▶</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Browse</h4>
+        <a href="listings.html?type=cars">Cars</a>
+        <a href="listings.html?type=rvs">RVs</a>
+        <a href="listings.html?type=campervans">Campervans</a>
+        <a href="listings.html?type=evs">Electric Vehicles</a>
+        <a href="listings.html?type=avs">Autonomous Vehicles</a>
+      </div>
+      <div class="footer-col">
+        <h4>Sell</h4>
+        <a href="sell.html">List a Vehicle</a>
+        <a href="sell.html#pricing">Pricing</a>
+        <a href="#">Dealer Solutions</a>
+        <a href="#">Fleet Listings</a>
+        <a href="#">Advertise</a>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <a href="#">Buying Guide</a>
+        <a href="#">RV Buying Tips</a>
+        <a href="#">EV Buyer's Guide</a>
+        <a href="#">Financing</a>
+        <a href="#">Vehicle History Reports</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#">About Us</a>
+        <a href="#">Careers</a>
+        <a href="#">Press</a>
+        <a href="#">Contact</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Wheelbase Trader, Inc. All rights reserved.</p>
+      <p>Prices, specifications, and availability subject to change without notice.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="main.js"></script>
+<script>
+  let currentSearchType = 'all';
+
+  function setSearchTab(el, type) {
+    document.querySelectorAll('.stab').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+    currentSearchType = type;
+  }
+
+  function doSearch() {
+    const make = document.getElementById('searchMake').value;
+    const loc = document.getElementById('searchLocation').value;
+    const price = document.getElementById('searchPrice').value;
+    let url = `listings.html?type=${currentSearchType}`;
+    if (make) url += `&q=${encodeURIComponent(make)}`;
+    if (loc) url += `&loc=${encodeURIComponent(loc)}`;
+    if (price) url += `&maxPrice=${price}`;
+    window.location.href = url;
+  }
+
+  function toggleMobileNav() {
+    document.getElementById('mobileNav').classList.toggle('open');
+  }
+
+  // Render featured + recent
+  document.addEventListener('DOMContentLoaded', () => {
+    const featured = LISTINGS.filter(l => l.featured).slice(0, 6);
+    const recent = LISTINGS.slice().sort((a,b) => b.id - a.id).slice(0, 6);
+    renderGrid('featuredGrid', featured);
+    renderGrid('recentGrid', recent);
+  });
+</script>
+</body>
+</html>

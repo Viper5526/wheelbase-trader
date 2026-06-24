@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eaecea"/>
+      <stop offset="100%" stop-color="#cdd0cc"/>
+    </linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#babdb8"/>
+      <stop offset="100%" stop-color="#9da09a"/>
+    </linearGradient>
+    <linearGradient id="bodyWhite" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f6f8f6"/>
+      <stop offset="45%" stop-color="#e8eae6"/>
+      <stop offset="100%" stop-color="#c4c8c4"/>
+    </linearGradient>
+    <linearGradient id="bodyLow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#cdd0cc"/>
+      <stop offset="100%" stop-color="#9ea09c"/>
+    </linearGradient>
+    <linearGradient id="wind" x1="0.1" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#b4cede" stop-opacity="0.93"/>
+      <stop offset="100%" stop-color="#507898" stop-opacity="0.78"/>
+    </linearGradient>
+    <linearGradient id="sidewin" x1="0.1" y1="0" x2="0.3" y2="1">
+      <stop offset="0%" stop-color="#aac4d8" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#5888a8" stop-opacity="0.72"/>
+    </linearGradient>
+    <linearGradient id="sprinterRoof" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e8eae6"/>
+      <stop offset="100%" stop-color="#d0d2ce"/>
+    </linearGradient>
+    <radialGradient id="wheelRim" cx="50%" cy="35%" r="58%">
+      <stop offset="0%" stop-color="#9098a4"/>
+      <stop offset="100%" stop-color="#242830"/>
+    </radialGradient>
+    <filter id="dropshadow">
+      <feDropShadow dx="0" dy="8" stdDeviation="14" flood-color="#00000035"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="460" fill="url(#bg)"/>
+  <rect y="340" width="800" height="120" fill="url(#floor)"/>
+  <line x1="0" y1="340" x2="800" y2="340" stroke="#aaadaa" stroke-width="1"/>
+  <ellipse cx="400" cy="344" rx="320" ry="13" fill="#00000020"/>
+
+  <g filter="url(#dropshadow)">
+    <!-- Sprinter van body — high roof profile -->
+    <!-- Lower body panel -->
+    <rect x="82" y="260" width="636" height="80" rx="4" fill="url(#bodyLow)"/>
+
+    <!-- Main body panel (doors area) -->
+    <rect x="82" y="150" width="636" height="115" rx="4" fill="url(#bodyWhite)"/>
+
+    <!-- High roof section -->
+    <path d="M82 150 L82 80 Q84 62 110 58 L680 58 Q706 62 718 80 L718 150 Z" fill="url(#sprinterRoof)"/>
+
+    <!-- Roof rack / luggage rack -->
+    <rect x="120" y="52" width="480" height="10" rx="4" fill="#c0c2be"/>
+    <rect x="160" y="44" width="10" height="14" rx="2" fill="#b0b2ae"/>
+    <rect x="280" y="44" width="10" height="14" rx="2" fill="#b0b2ae"/>
+    <rect x="400" y="44" width="10" height="14" rx="2" fill="#b0b2ae"/>
+    <rect x="520" y="44" width="10" height="14" rx="2" fill="#b0b2ae"/>
+    <!-- Maxxair fan/vent on roof -->
+    <rect x="310" y="34" width="80" height="26" rx="6" fill="#a8aaa6"/>
+    <rect x="318" y="38" width="64" height="18" rx="4" fill="#888a86"/>
+
+    <!-- Roof crease line (distinctive Sprinter line) -->
+    <path d="M82 148 L718 148" stroke="#d0d2ce" stroke-width="3"/>
+
+    <!-- WINDSHIELD — large flat/angled Sprinter style -->
+    <rect x="86" y="78" width="128" height="112" rx="5" fill="url(#wind)"/>
+    <!-- Windshield divider (A-pillar strip) -->
+    <rect x="144" y="78" width="6" height="112" fill="#c0c2be"/>
+    <!-- Reflections -->
+    <path d="M92 84 Q110 74 136 76 L136 96 Q112 94 94 104 Z" fill="#ffffff" opacity="0.2"/>
+
+    <!-- Side windows (conversion popup windows) -->
+    <rect x="240" y="160" width="68" height="50" rx="5" fill="url(#sidewin)"/>
+    <rect x="322" y="160" width="68" height="50" rx="5" fill="url(#sidewin)"/>
+    <!-- Sliding door window -->
+    <rect x="420" y="155" width="100" height="60" rx="5" fill="url(#sidewin)"/>
+    <!-- Rear quarter window -->
+    <rect x="540" y="160" width="62" height="50" rx="5" fill="url(#sidewin)"/>
+
+    <!-- Sliding door panel -->
+    <rect x="416" y="150" width="108" height="190" rx="2" fill="#e4e6e2"/>
+    <rect x="418" y="152" width="104" height="186" rx="2" fill="#e0e2de"/>
+    <!-- Sliding door track/rail -->
+    <rect x="416" y="346" width="108" height="6" rx="3" fill="#b0b2ae"/>
+    <!-- Sliding door handle recess -->
+    <rect x="455" y="225" width="32" height="8" rx="4" fill="#a0a2a0"/>
+
+    <!-- Rear doors (double barn doors) -->
+    <rect x="630" y="145" width="42" height="195" rx="2" fill="#e0e2de"/>
+    <rect x="676" y="145" width="38" height="195" rx="2" fill="#dcdedd"/>
+    <line x1="672" y1="145" x2="672" y2="340" stroke="#b8bab6" stroke-width="2"/>
+    <!-- Rear window -->
+    <rect x="634" y="155" width="36" height="70" rx="3" fill="url(#sidewin)"/>
+    <rect x="678" y="155" width="32" height="70" rx="3" fill="url(#sidewin)"/>
+    <!-- Rear door handles -->
+    <rect x="660" y="248" width="5" height="24" rx="2.5" fill="#8898a8"/>
+    <rect x="674" y="248" width="5" height="24" rx="2.5" fill="#8898a8"/>
+
+    <!-- Front fascia (Sprinter snout) -->
+    <path d="M82 148 L82 80 Q82 72 88 68 L82 68 Q64 72 62 92 L62 280 Q64 292 82 294 Z" fill="url(#bodyWhite)"/>
+    <!-- Headlights (narrow DRL + main) -->
+    <rect x="60" y="96" width="36" height="32" rx="5" fill="#d0dce8" opacity="0.9"/>
+    <rect x="62" y="98" width="32" height="28" rx="4" fill="#eeeabb" opacity="0.75"/>
+    <!-- DRL strip -->
+    <rect x="60" y="130" width="36" height="7" rx="3" fill="#f0f6ff" opacity="0.88"/>
+    <!-- Grille (horizontal slats) -->
+    <rect x="62" y="144" width="20" height="28" rx="3" fill="#1c2028"/>
+    <line x1="64" y1="149" x2="80" y2="149" stroke="#2a3038" stroke-width="1.5"/>
+    <line x1="64" y1="156" x2="80" y2="156" stroke="#2a3038" stroke-width="1.5"/>
+    <line x1="64" y1="163" x2="80" y2="163" stroke="#2a3038" stroke-width="1.5"/>
+    <!-- Mercedes star logo area -->
+    <circle cx="90" cy="130" r="8" fill="#c0c2be"/>
+    <circle cx="90" cy="130" r="5" fill="#888"/>
+
+    <!-- Taillights -->
+    <rect x="718" y="148" width="18" height="55" rx="4" fill="#cc2020" opacity="0.88"/>
+    <rect x="720" y="150" width="14" height="51" rx="3" fill="#ff3333" opacity="0.65"/>
+
+    <!-- Body highlight lines -->
+    <path d="M86 170 Q400 160 714 166" stroke="#ffffff" stroke-width="2.5" fill="none" opacity="0.42"/>
+    <path d="M86 278 Q400 272 714 276" stroke="#a8aaa6" stroke-width="1.5" fill="none" opacity="0.5"/>
+
+    <!-- Wheel arches -->
+    <path d="M105 340 Q105 290 175 290 Q245 290 245 340" fill="#b8bab6"/>
+    <path d="M558 340 Q558 290 628 290 Q698 290 698 340" fill="#b8bab6"/>
+  </g>
+
+  <!-- REAR WHEEL -->
+  <circle cx="628" cy="344" r="64" fill="#18191e"/>
+  <circle cx="628" cy="344" r="55" fill="url(#wheelRim)"/>
+  <g stroke="#b0b4bc" stroke-width="7" stroke-linecap="round">
+    <line x1="628" y1="289" x2="628" y2="311"/>
+    <line x1="628" y1="377" x2="628" y2="399"/>
+    <line x1="573" y1="344" x2="595" y2="344"/>
+    <line x1="661" y1="344" x2="683" y2="344"/>
+    <line x1="590" y1="306" x2="605" y2="321"/>
+    <line x1="651" y1="367" x2="666" y2="382"/>
+    <line x1="666" y1="306" x2="651" y2="321"/>
+    <line x1="605" y1="367" x2="590" y2="382"/>
+  </g>
+  <circle cx="628" cy="344" r="20" fill="#c0c4cc"/>
+  <circle cx="628" cy="344" r="10" fill="#404450"/>
+
+  <!-- FRONT WHEEL -->
+  <circle cx="175" cy="344" r="64" fill="#18191e"/>
+  <circle cx="175" cy="344" r="55" fill="url(#wheelRim)"/>
+  <g stroke="#b0b4bc" stroke-width="7" stroke-linecap="round">
+    <line x1="175" y1="289" x2="175" y2="311"/>
+    <line x1="175" y1="377" x2="175" y2="399"/>
+    <line x1="120" y1="344" x2="142" y2="344"/>
+    <line x1="208" y1="344" x2="230" y2="344"/>
+    <line x1="137" y1="306" x2="152" y2="321"/>
+    <line x1="198" y1="367" x2="213" y2="382"/>
+    <line x1="213" y1="306" x2="198" y2="321"/>
+    <line x1="152" y1="367" x2="137" y2="382"/>
+  </g>
+  <circle cx="175" cy="344" r="20" fill="#c0c4cc"/>
+  <circle cx="175" cy="344" r="10" fill="#404450"/>
+</svg>

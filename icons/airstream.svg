@@ -1,0 +1,283 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 460">
+  <defs>
+    <!-- Sky background -->
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#a8c8e8"/>
+      <stop offset="60%" stop-color="#d4e8f4"/>
+      <stop offset="100%" stop-color="#e8f0f8"/>
+    </linearGradient>
+    <!-- Ground / asphalt -->
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7a7a72"/>
+      <stop offset="100%" stop-color="#5a5a52"/>
+    </linearGradient>
+    <!-- Polished aluminum body — multiple panels with seam lines -->
+    <linearGradient id="alum1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f0f2f0"/>
+      <stop offset="18%" stop-color="#c8ccca"/>
+      <stop offset="35%" stop-color="#e8ecea"/>
+      <stop offset="55%" stop-color="#a8acaa"/>
+      <stop offset="72%" stop-color="#d0d4d2"/>
+      <stop offset="88%" stop-color="#909490"/>
+      <stop offset="100%" stop-color="#b0b4b0"/>
+    </linearGradient>
+    <!-- Nose cap — more polished -->
+    <radialGradient id="noseCap" cx="70%" cy="30%" r="80%">
+      <stop offset="0%" stop-color="#f4f6f4"/>
+      <stop offset="40%" stop-color="#d0d4d2"/>
+      <stop offset="100%" stop-color="#808880"/>
+    </radialGradient>
+    <!-- Rear cap -->
+    <radialGradient id="rearCap" cx="30%" cy="30%" r="80%">
+      <stop offset="0%" stop-color="#e8ecea"/>
+      <stop offset="50%" stop-color="#b8bcba"/>
+      <stop offset="100%" stop-color="#707870"/>
+    </radialGradient>
+    <!-- Windows -->
+    <linearGradient id="win" x1="0.1" y1="0" x2="0.4" y2="1">
+      <stop offset="0%" stop-color="#c8dce8" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#6090b0" stop-opacity="0.78"/>
+    </linearGradient>
+    <!-- Wheel gradient -->
+    <radialGradient id="wheelRim" cx="45%" cy="30%" r="62%">
+      <stop offset="0%" stop-color="#b0b8c0"/>
+      <stop offset="100%" stop-color="#282c30"/>
+    </radialGradient>
+    <!-- Reflection highlight on upper body -->
+    <linearGradient id="refHighlight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.0"/>
+    </linearGradient>
+    <!-- Blue stripe -->
+    <linearGradient id="blueStripe" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a5080"/>
+      <stop offset="100%" stop-color="#0e3460"/>
+    </linearGradient>
+    <filter id="dropshadow">
+      <feDropShadow dx="0" dy="10" stdDeviation="18" flood-color="#00000038"/>
+    </filter>
+    <filter id="bodyGlow">
+      <feGaussianBlur stdDeviation="1.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Sky background -->
+  <rect width="900" height="460" fill="url(#sky)"/>
+
+  <!-- Distant landscape / road -->
+  <rect y="346" width="900" height="114" fill="url(#ground)"/>
+  <!-- Road center line -->
+  <line x1="0" y1="346" x2="900" y2="346" stroke="#606058" stroke-width="1.5"/>
+  <!-- Road dashed center line -->
+  <line x1="0" y1="380" x2="120" y2="380" stroke="#e0d880" stroke-width="3" stroke-dasharray="60,40"/>
+  <line x1="200" y1="380" x2="380" y2="380" stroke="#e0d880" stroke-width="3" stroke-dasharray="60,40"/>
+  <line x1="460" y1="380" x2="640" y2="380" stroke="#e0d880" stroke-width="3" stroke-dasharray="60,40"/>
+  <line x1="720" y1="380" x2="900" y2="380" stroke="#e0d880" stroke-width="3" stroke-dasharray="60,40"/>
+  <!-- Landscape hills -->
+  <path d="M0 346 Q200 310 400 330 Q600 350 900 318 L900 346 Z" fill="#90a878" opacity="0.4"/>
+  <path d="M0 346 Q150 320 350 338 Q550 356 900 328 L900 346 Z" fill="#a8b890" opacity="0.3"/>
+
+  <!-- Ground shadow under van -->
+  <ellipse cx="450" cy="350" rx="360" ry="14" fill="#00000030"/>
+
+  <g filter="url(#dropshadow)">
+    <!-- ============================================
+         AIRSTREAM INTERSTATE CLASS B — SPRINTER BASE
+         Iconic riveted polished aluminum body
+         ============================================ -->
+
+    <!-- Main body — Airstream Interstate is a Sprinter van with distinctive
+         flat-panel polished aluminum cladding -->
+
+    <!-- Body main shape — elongated van, high flat roof -->
+    <rect x="70" y="96" width="762" height="250" rx="14" fill="url(#alum1)"/>
+
+    <!-- HORIZONTAL RIVET / PANEL SEAM LINES (iconic Airstream look) -->
+    <!-- These horizontal bands give it the classic Airstream ribbed look -->
+    <rect x="70" y="110" width="762" height="6" rx="0" fill="#c0c4c0" opacity="0.5"/>
+    <rect x="70" y="130" width="762" height="3" rx="0" fill="#a8aca8" opacity="0.4"/>
+    <rect x="70" y="152" width="762" height="3" rx="0" fill="#a8aca8" opacity="0.4"/>
+    <rect x="70" y="174" width="762" height="3" rx="0" fill="#a8aca8" opacity="0.4"/>
+    <rect x="70" y="196" width="762" height="3" rx="0" fill="#a8aca8" opacity="0.4"/>
+    <rect x="70" y="218" width="762" height="3" rx="0" fill="#a8aca8" opacity="0.4"/>
+    <rect x="70" y="240" width="762" height="3" rx="0" fill="#a8aca8" opacity="0.4"/>
+    <rect x="70" y="262" width="762" height="3" rx="0" fill="#a8aca8" opacity="0.4"/>
+    <rect x="70" y="284" width="762" height="3" rx="0" fill="#a8aca8" opacity="0.4"/>
+    <rect x="70" y="306" width="762" height="3" rx="0" fill="#a8aca8" opacity="0.4"/>
+    <rect x="70" y="330" width="762" height="4" rx="0" fill="#c0c4c0" opacity="0.5"/>
+
+    <!-- Polished panel reflection bands — alternating light/dark -->
+    <!-- These create the metallic riveted panel illusion -->
+    <rect x="72" y="113" width="758" height="14" fill="#e8ecec" opacity="0.45"/>
+    <rect x="72" y="133" width="758" height="16" fill="#d0d4d2" opacity="0.3"/>
+    <rect x="72" y="155" width="758" height="16" fill="#e4e8e6" opacity="0.38"/>
+    <rect x="72" y="177" width="758" height="16" fill="#c8ccca" opacity="0.28"/>
+    <rect x="72" y="199" width="758" height="16" fill="#dce0de" opacity="0.35"/>
+    <rect x="72" y="221" width="758" height="16" fill="#b8bcba" opacity="0.25"/>
+    <rect x="72" y="243" width="758" height="16" fill="#d0d4d2" opacity="0.32"/>
+    <rect x="72" y="265" width="758" height="16" fill="#c0c4c2" opacity="0.28"/>
+    <rect x="72" y="287" width="758" height="16" fill="#d8dcda" opacity="0.35"/>
+    <rect x="72" y="309" width="758" height="18" fill="#b0b4b2" opacity="0.25"/>
+
+    <!-- Upper highlight strip (sky reflection on top of body) -->
+    <rect x="80" y="98" width="740" height="18" rx="8" fill="url(#refHighlight)"/>
+
+    <!-- Airstream blue/navy accent stripe (lower section) -->
+    <rect x="70" y="305" width="762" height="22" fill="url(#blueStripe)" opacity="0.82"/>
+    <!-- "AIRSTREAM" text on stripe area -->
+    <text x="380" y="320" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#c8d8e8" text-anchor="middle" letter-spacing="4" opacity="0.85">AIRSTREAM</text>
+
+    <!-- NOSE CAP (front) — rounded Sprinter front -->
+    <path d="M70 110 Q55 110 48 126 L46 180 Q46 220 54 260 Q60 295 72 346 L90 346 L90 96 Q70 96 70 110 Z" fill="url(#noseCap)"/>
+
+    <!-- WINDSHIELD — large slanted Sprinter windshield -->
+    <rect x="72" y="108" width="118" height="124" rx="6" fill="url(#win)"/>
+    <!-- Windshield A-pillar divider -->
+    <rect x="128" y="108" width="6" height="124" fill="#c0c4c0" opacity="0.7"/>
+    <!-- Windshield reflection glare -->
+    <path d="M78 114 Q96 106 120 108 L120 132 Q98 130 80 140 Z" fill="#ffffff" opacity="0.22"/>
+    <path d="M78 114 Q90 108 106 110 L104 122 Q92 120 80 126 Z" fill="#ffffff" opacity="0.15"/>
+
+    <!-- Headlights -->
+    <rect x="46" y="116" width="32" height="36" rx="5" fill="#d4e0ec" opacity="0.9"/>
+    <rect x="49" y="119" width="26" height="30" rx="4" fill="#eee8b0" opacity="0.75"/>
+    <!-- DRL strip -->
+    <rect x="46" y="154" width="32" height="7" rx="3" fill="#f0f6ff" opacity="0.85"/>
+
+    <!-- Front grille (Sprinter style) -->
+    <rect x="46" y="166" width="26" height="28" rx="4" fill="#1c2228"/>
+    <line x1="50" y1="170" x2="68" y2="170" stroke="#2a3038" stroke-width="1.5"/>
+    <line x1="50" y1="177" x2="68" y2="177" stroke="#2a3038" stroke-width="1.5"/>
+    <line x1="50" y1="184" x2="68" y2="184" stroke="#2a3038" stroke-width="1.5"/>
+    <!-- Mercedes star -->
+    <circle cx="92" cy="160" r="9" fill="#c0c4c0"/>
+    <circle cx="92" cy="160" r="6" fill="#d8dcd8"/>
+    <!-- Star lines -->
+    <line x1="92" y1="154" x2="92" y2="166" stroke="#888" stroke-width="1.5"/>
+    <line x1="86" y1="163" x2="98" y2="157" stroke="#888" stroke-width="1.5"/>
+    <line x1="86" y1="157" x2="98" y2="163" stroke="#888" stroke-width="1.5"/>
+
+    <!-- REAR CAP -->
+    <path d="M832 110 Q845 110 850 126 L852 180 Q852 220 844 260 Q838 295 826 346 L808 346 L808 96 Q832 96 832 110 Z" fill="url(#rearCap)"/>
+
+    <!-- Taillights (vertical LED bar) -->
+    <rect x="824" y="126" width="22" height="56" rx="5" fill="#dd2020" opacity="0.88"/>
+    <rect x="826" y="128" width="18" height="52" rx="4" fill="#ff3c3c" opacity="0.65"/>
+    <rect x="824" y="188" width="22" height="24" rx="4" fill="#ffcc44" opacity="0.8"/>
+
+    <!-- SIDE WINDOWS (porthole/cabin style) -->
+    <!-- Main cabin row -->
+    <rect x="216" y="120" width="72" height="52" rx="5" fill="url(#win)"/>
+    <rect x="302" y="120" width="72" height="52" rx="5" fill="url(#win)"/>
+    <rect x="388" y="120" width="72" height="52" rx="5" fill="url(#win)"/>
+
+    <!-- Rear bedroom windows -->
+    <rect x="530" y="120" width="82" height="52" rx="5" fill="url(#win)"/>
+    <rect x="626" y="120" width="72" height="52" rx="5" fill="url(#win)"/>
+    <rect x="712" y="120" width="72" height="52" rx="5" fill="url(#win)"/>
+
+    <!-- Window chrome frames -->
+    <rect x="216" y="120" width="72" height="52" rx="5" fill="none" stroke="#d0d4d2" stroke-width="2.5"/>
+    <rect x="302" y="120" width="72" height="52" rx="5" fill="none" stroke="#d0d4d2" stroke-width="2.5"/>
+    <rect x="388" y="120" width="72" height="52" rx="5" fill="none" stroke="#d0d4d2" stroke-width="2.5"/>
+    <rect x="530" y="120" width="82" height="52" rx="5" fill="none" stroke="#d0d4d2" stroke-width="2.5"/>
+    <rect x="626" y="120" width="72" height="52" rx="5" fill="none" stroke="#d0d4d2" stroke-width="2.5"/>
+    <rect x="712" y="120" width="72" height="52" rx="5" fill="none" stroke="#d0d4d2" stroke-width="2.5"/>
+
+    <!-- Window reflections -->
+    <rect x="218" y="122" width="22" height="14" rx="3" fill="#ffffff" opacity="0.18"/>
+    <rect x="304" y="122" width="22" height="14" rx="3" fill="#ffffff" opacity="0.18"/>
+    <rect x="390" y="122" width="22" height="14" rx="3" fill="#ffffff" opacity="0.18"/>
+    <rect x="532" y="122" width="24" height="14" rx="3" fill="#ffffff" opacity="0.18"/>
+    <rect x="628" y="122" width="22" height="14" rx="3" fill="#ffffff" opacity="0.18"/>
+    <rect x="714" y="122" width="22" height="14" rx="3" fill="#ffffff" opacity="0.18"/>
+
+    <!-- Entry door (large, with window) -->
+    <rect x="462" y="184" width="60" height="162" rx="4" fill="#d8dcd8"/>
+    <rect x="464" y="186" width="56" height="158" rx="3" fill="#d0d4d0"/>
+    <rect x="464" y="186" width="56" height="68" rx="3" fill="url(#win)" opacity="0.75"/>
+    <!-- Door handle -->
+    <rect x="483" y="262" width="5" height="22" rx="2.5" fill="#9098a0"/>
+    <!-- Entry step -->
+    <rect x="458" y="342" width="68" height="8" rx="3" fill="#a0a4a0"/>
+
+    <!-- Roof accessories -->
+    <!-- Roof vent / MaxxAir fan -->
+    <rect x="288" y="84" width="70" height="20" rx="5" fill="#b0b4b0"/>
+    <rect x="296" y="78" width="54" height="12" rx="4" fill="#a0a4a0"/>
+    <!-- Solar panels -->
+    <rect x="400" y="80" width="140" height="24" rx="4" fill="#283848" opacity="0.9"/>
+    <!-- Solar panel grid -->
+    <line x1="435" y1="80" x2="435" y2="104" stroke="#405060" stroke-width="1"/>
+    <line x1="470" y1="80" x2="470" y2="104" stroke="#405060" stroke-width="1"/>
+    <line x1="505" y1="80" x2="505" y2="104" stroke="#405060" stroke-width="1"/>
+    <line x1="400" y1="92" x2="540" y2="92" stroke="#405060" stroke-width="1"/>
+    <!-- Rear AC unit -->
+    <rect x="640" y="82" width="100" height="22" rx="5" fill="#b8bcb8"/>
+
+    <!-- Lower body / storage skirt -->
+    <rect x="90" y="326" width="718" height="22" rx="0" fill="#909490" opacity="0.7"/>
+    <!-- Storage door lines -->
+    <line x1="200" y1="326" x2="200" y2="346" stroke="#788078" stroke-width="1.5" opacity="0.6"/>
+    <line x1="340" y1="326" x2="340" y2="346" stroke="#788078" stroke-width="1.5" opacity="0.6"/>
+    <line x1="460" y1="326" x2="460" y2="346" stroke="#788078" stroke-width="1.5" opacity="0.6"/>
+    <line x1="558" y1="326" x2="558" y2="346" stroke="#788078" stroke-width="1.5" opacity="0.6"/>
+    <line x1="686" y1="326" x2="686" y2="346" stroke="#788078" stroke-width="1.5" opacity="0.6"/>
+
+    <!-- Wheel arches -->
+    <path d="M110 348 Q110 294 192 294 Q274 294 274 348" fill="#6a6e6a"/>
+    <path d="M618 348 Q618 294 700 294 Q782 294 782 348" fill="#6a6e6a"/>
+  </g>
+
+  <!-- REAR WHEEL -->
+  <circle cx="700" cy="352" r="70" fill="#181e1e"/>
+  <circle cx="700" cy="352" r="60" fill="url(#wheelRim)"/>
+  <!-- Sprinter-style hubcap with lug nut pattern -->
+  <circle cx="700" cy="352" r="44" fill="#3a3e3e"/>
+  <circle cx="700" cy="352" r="36" fill="#484e4e"/>
+  <!-- 6 lug nuts -->
+  <circle cx="700" cy="308" r="6" fill="#b0b8b8"/>
+  <circle cx="700" cy="396" r="6" fill="#b0b8b8"/>
+  <circle cx="656" cy="330" r="6" fill="#b0b8b8"/>
+  <circle cx="744" cy="330" r="6" fill="#b0b8b8"/>
+  <circle cx="656" cy="374" r="6" fill="#b0b8b8"/>
+  <circle cx="744" cy="374" r="6" fill="#b0b8b8"/>
+  <!-- Rim spokes -->
+  <g stroke="#9098a0" stroke-width="5" stroke-linecap="round">
+    <line x1="700" y1="292" x2="700" y2="316"/>
+    <line x1="700" y1="388" x2="700" y2="412"/>
+    <line x1="640" y1="352" x2="664" y2="352"/>
+    <line x1="736" y1="352" x2="760" y2="352"/>
+    <line x1="659" y1="311" x2="675" y2="327"/>
+    <line x1="725" y1="377" x2="741" y2="393"/>
+    <line x1="741" y1="311" x2="725" y2="327"/>
+    <line x1="675" y1="377" x2="659" y2="393"/>
+  </g>
+  <circle cx="700" cy="352" r="18" fill="#c8cece"/>
+  <circle cx="700" cy="352" r="9" fill="#484e4e"/>
+
+  <!-- FRONT WHEEL -->
+  <circle cx="192" cy="352" r="70" fill="#181e1e"/>
+  <circle cx="192" cy="352" r="60" fill="url(#wheelRim)"/>
+  <circle cx="192" cy="352" r="44" fill="#3a3e3e"/>
+  <circle cx="192" cy="352" r="36" fill="#484e4e"/>
+  <circle cx="192" cy="308" r="6" fill="#b0b8b8"/>
+  <circle cx="192" cy="396" r="6" fill="#b0b8b8"/>
+  <circle cx="148" cy="330" r="6" fill="#b0b8b8"/>
+  <circle cx="236" cy="330" r="6" fill="#b0b8b8"/>
+  <circle cx="148" cy="374" r="6" fill="#b0b8b8"/>
+  <circle cx="236" cy="374" r="6" fill="#b0b8b8"/>
+  <g stroke="#9098a0" stroke-width="5" stroke-linecap="round">
+    <line x1="192" y1="292" x2="192" y2="316"/>
+    <line x1="192" y1="388" x2="192" y2="412"/>
+    <line x1="132" y1="352" x2="156" y2="352"/>
+    <line x1="228" y1="352" x2="252" y2="352"/>
+    <line x1="151" y1="311" x2="167" y2="327"/>
+    <line x1="217" y1="377" x2="233" y2="393"/>
+    <line x1="233" y1="311" x2="217" y2="327"/>
+    <line x1="167" y1="377" x2="151" y2="393"/>
+  </g>
+  <circle cx="192" cy="352" r="18" fill="#c8cece"/>
+  <circle cx="192" cy="352" r="9" fill="#484e4e"/>
+</svg>

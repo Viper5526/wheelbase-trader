@@ -1,0 +1,185 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e8e8f0"/>
+      <stop offset="100%" stop-color="#ccccdc"/>
+    </linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#b0b0c0"/>
+      <stop offset="100%" stop-color="#9090a0"/>
+    </linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f0f0f4"/>
+      <stop offset="30%" stop-color="#d8d8e2"/>
+      <stop offset="70%" stop-color="#a0a0b0"/>
+      <stop offset="100%" stop-color="#606070"/>
+    </linearGradient>
+    <linearGradient id="roof" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f2f2f6"/>
+      <stop offset="100%" stop-color="#c0c0cc"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0.1" y1="0" x2="0.4" y2="1">
+      <stop offset="0%" stop-color="#80a8c8" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#3060a0" stop-opacity="0.78"/>
+    </linearGradient>
+    <radialGradient id="lidarDome" cx="50%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#404858"/>
+      <stop offset="60%" stop-color="#282e3a"/>
+      <stop offset="100%" stop-color="#1a1e28"/>
+    </radialGradient>
+    <radialGradient id="lidarBeam" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#40d8ff" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#00a0e0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="wheelRim" cx="50%" cy="35%" r="56%">
+      <stop offset="0%" stop-color="#9090a8"/>
+      <stop offset="100%" stop-color="#202028"/>
+    </radialGradient>
+    <filter id="dropshadow">
+      <feDropShadow dx="0" dy="8" stdDeviation="14" flood-color="#00000042"/>
+    </filter>
+    <filter id="lidarGlow">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="800" height="460" fill="url(#bg)"/>
+  <rect y="340" width="800" height="120" fill="url(#floor)"/>
+  <line x1="0" y1="340" x2="800" y2="340" stroke="#9898a8" stroke-width="1"/>
+  <ellipse cx="400" cy="344" rx="310" ry="14" fill="#00000028"/>
+
+  <g filter="url(#dropshadow)">
+    <!-- Body underbody -->
+    <rect x="90" y="288" width="620" height="52" rx="5" fill="#1c1c28"/>
+
+    <!-- Side panels -->
+    <rect x="95" y="236" width="610" height="56" rx="4" fill="url(#body)"/>
+
+    <!-- Rear trunk -->
+    <path d="M644 236 L706 240 Q722 244 722 260 L722 292 L644 292 Z" fill="url(#body)"/>
+
+    <!-- Front hood -->
+    <path d="M78 236 L162 228 L162 292 L78 292 Q64 292 64 278 L64 256 Q64 236 78 236 Z" fill="url(#body)"/>
+
+    <!-- Roof (slightly flatter for sensor mounting) -->
+    <path d="M185 236 Q205 178 242 160 L558 160 Q594 178 616 236 Z" fill="url(#roof)"/>
+
+    <!-- Window area background -->
+    <path d="M200 232 Q220 180 248 164 L550 164 Q580 180 600 232 Z" fill="#1a1a26" opacity="0.92"/>
+
+    <!-- Front windshield -->
+    <path d="M206 228 Q228 183 254 167 L302 167 L308 228 Z" fill="url(#glass)"/>
+    <path d="M212 204 Q226 185 248 173 L262 173 L256 200 Z" fill="#ffffff" opacity="0.2"/>
+
+    <!-- Rear windshield -->
+    <path d="M580 228 Q584 184 563 167 L517 167 L511 228 Z" fill="url(#glass)" opacity="0.82"/>
+
+    <!-- Side windows -->
+    <rect x="320" y="167" width="106" height="61" rx="2" fill="url(#glass)"/>
+    <rect x="438" y="167" width="62" height="61" rx="2" fill="url(#glass)" opacity="0.86"/>
+
+    <!-- Door lines -->
+    <line x1="316" y1="236" x2="316" y2="285" stroke="#141422" stroke-width="2" opacity="0.65"/>
+    <line x1="436" y1="236" x2="436" y2="285" stroke="#141422" stroke-width="2" opacity="0.65"/>
+    <line x1="500" y1="236" x2="500" y2="285" stroke="#141422" stroke-width="2" opacity="0.65"/>
+
+    <!-- Flush door handles -->
+    <rect x="338" y="256" width="36" height="5" rx="2.5" fill="#8080a0"/>
+    <rect x="455" y="256" width="36" height="5" rx="2.5" fill="#8080a0"/>
+
+    <!-- AV camera sensors at corners (small rectangular pods) -->
+    <!-- Front-left camera -->
+    <rect x="62" y="162" width="18" height="12" rx="3" fill="#2a2a3a"/>
+    <circle cx="72" cy="168" r="4" fill="#1a1a28"/>
+    <circle cx="72" cy="168" r="2.5" fill="#404858"/>
+    <!-- Front-right camera (not visible from this angle) -->
+
+    <!-- Rear-left camera (visible side) -->
+    <rect x="716" y="164" width="18" height="12" rx="3" fill="#2a2a3a"/>
+    <circle cx="726" cy="170" r="4" fill="#1a1a28"/>
+    <circle cx="726" cy="170" r="2.5" fill="#404858"/>
+
+    <!-- Side-view camera (replaces mirror, Tesla style) -->
+    <rect x="82" y="192" width="22" height="12" rx="4" fill="#2a2a3a"/>
+    <circle cx="96" cy="198" r="3.5" fill="#404858"/>
+
+    <!-- Front radar unit (center grille area) -->
+    <rect x="66" y="262" width="24" height="18" rx="4" fill="#1e1e2c"/>
+    <circle cx="78" cy="271" r="5" fill="#2a3050" opacity="0.8"/>
+    <!-- Radar rings -->
+    <circle cx="78" cy="271" r="3" stroke="#4060a0" stroke-width="1" fill="none" opacity="0.7"/>
+    <circle cx="78" cy="271" r="6" stroke="#4060a0" stroke-width="0.8" fill="none" opacity="0.4"/>
+
+    <!-- Headlights (full-width DRL) -->
+    <rect x="62" y="235" width="56" height="9" rx="4.5" fill="#c8d8f0" opacity="0.88"/>
+    <path d="M62 235 L118 235" stroke="#80a8e0" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- Taillights -->
+    <rect x="624" y="236" width="102" height="9" rx="4.5" fill="#cc1818" opacity="0.85"/>
+
+    <!-- Shoulder line -->
+    <path d="M100 244 Q390 234 700 240" stroke="#e0e0ea" stroke-width="3.5" fill="none" opacity="0.52"/>
+    <path d="M98 278 Q390 272 702 276" stroke="#3a3a50" stroke-width="2" fill="none" opacity="0.55"/>
+
+    <!-- Wheel arches -->
+    <path d="M92 340 Q92 290 158 290 Q224 290 224 340" fill="#1c1c28"/>
+    <path d="M576 340 Q576 290 642 290 Q708 290 708 340" fill="#1c1c28"/>
+    <rect x="222" y="318" width="356" height="18" rx="0" fill="#141420"/>
+  </g>
+
+  <!-- LIDAR DOME on roof (Waymo/Cruise style) -->
+  <ellipse cx="390" cy="152" rx="52" ry="20" fill="#1e2230"/>
+  <ellipse cx="390" cy="148" rx="46" ry="17" fill="url(#lidarDome)"/>
+  <!-- Dome top cap -->
+  <ellipse cx="390" cy="136" rx="22" ry="10" fill="#2a3040"/>
+  <ellipse cx="390" cy="133" rx="14" ry="7" fill="#303848"/>
+  <!-- LIDAR scan ring glow -->
+  <ellipse cx="390" cy="148" rx="46" ry="17" fill="none" stroke="#40c8ff" stroke-width="1.5" opacity="0.5" filter="url(#lidarGlow)"/>
+  <!-- LIDAR spin indicator lines -->
+  <line x1="348" y1="148" x2="432" y2="148" stroke="#40c8ff" stroke-width="1" opacity="0.35"/>
+  <line x1="368" y1="133" x2="412" y2="163" stroke="#40c8ff" stroke-width="1" opacity="0.25"/>
+
+  <!-- Side LIDAR pods (mounted on body) -->
+  <rect x="96" y="228" width="28" height="16" rx="4" fill="#1e2230"/>
+  <rect x="676" y="228" width="28" height="16" rx="4" fill="#1e2230"/>
+  <!-- Pod lenses -->
+  <circle cx="112" cy="236" r="5" fill="#282e3a"/>
+  <circle cx="112" cy="236" r="3" stroke="#40c8ff" stroke-width="1" fill="none" opacity="0.6"/>
+  <circle cx="690" cy="236" r="5" fill="#282e3a"/>
+  <circle cx="690" cy="236" r="3" stroke="#40c8ff" stroke-width="1" fill="none" opacity="0.6"/>
+
+  <!-- REAR WHEEL -->
+  <circle cx="642" cy="342" r="62" fill="#18181e"/>
+  <circle cx="642" cy="342" r="53" fill="url(#wheelRim)"/>
+  <g stroke="#9898b0" stroke-width="6" stroke-linecap="round">
+    <line x1="642" y1="289" x2="642" y2="311"/>
+    <line x1="642" y1="373" x2="642" y2="395"/>
+    <line x1="589" y1="342" x2="611" y2="342"/>
+    <line x1="673" y1="342" x2="695" y2="342"/>
+    <line x1="604" y1="304" x2="619" y2="319"/>
+    <line x1="665" y1="365" x2="680" y2="380"/>
+    <line x1="680" y1="304" x2="665" y2="319"/>
+    <line x1="619" y1="365" x2="604" y2="380"/>
+  </g>
+  <circle cx="642" cy="342" r="20" fill="#b0b0c0"/>
+  <circle cx="642" cy="342" r="11" fill="#404050"/>
+  <circle cx="642" cy="342" r="5" fill="#6060a0"/>
+
+  <!-- FRONT WHEEL -->
+  <circle cx="158" cy="342" r="62" fill="#18181e"/>
+  <circle cx="158" cy="342" r="53" fill="url(#wheelRim)"/>
+  <g stroke="#9898b0" stroke-width="6" stroke-linecap="round">
+    <line x1="158" y1="289" x2="158" y2="311"/>
+    <line x1="158" y1="373" x2="158" y2="395"/>
+    <line x1="105" y1="342" x2="127" y2="342"/>
+    <line x1="189" y1="342" x2="211" y2="342"/>
+    <line x1="120" y1="304" x2="135" y2="319"/>
+    <line x1="181" y1="365" x2="196" y2="380"/>
+    <line x1="196" y1="304" x2="181" y2="319"/>
+    <line x1="135" y1="365" x2="120" y2="380"/>
+  </g>
+  <circle cx="158" cy="342" r="20" fill="#b0b0c0"/>
+  <circle cx="158" cy="342" r="11" fill="#404050"/>
+  <circle cx="158" cy="342" r="5" fill="#6060a0"/>
+</svg>

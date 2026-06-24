@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e6eaf0"/>
+      <stop offset="100%" stop-color="#c8cdd8"/>
+    </linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#b8bcc8"/>
+      <stop offset="100%" stop-color="#9da0ae"/>
+    </linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c8d0dc"/>
+      <stop offset="25%" stop-color="#8899aa"/>
+      <stop offset="70%" stop-color="#55667a"/>
+      <stop offset="100%" stop-color="#2d3a48"/>
+    </linearGradient>
+    <linearGradient id="roof" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d8dde8"/>
+      <stop offset="100%" stop-color="#8090a4"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0%" stop-color="#a8c8e0" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#4a7090" stop-opacity="0.8"/>
+    </linearGradient>
+    <radialGradient id="wheelRim" cx="50%" cy="35%" r="55%">
+      <stop offset="0%" stop-color="#9aa0ac"/>
+      <stop offset="100%" stop-color="#2a2e36"/>
+    </radialGradient>
+    <radialGradient id="hubcap" cx="50%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#d0d4dc"/>
+      <stop offset="100%" stop-color="#808890"/>
+    </radialGradient>
+    <filter id="dropshadow" x="-5%" y="-5%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="14" flood-color="#00000040"/>
+    </filter>
+    <linearGradient id="highlight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="460" fill="url(#bg)"/>
+  <!-- Floor -->
+  <rect y="340" width="800" height="120" fill="url(#floor)"/>
+  <!-- Floor line -->
+  <line x1="0" y1="340" x2="800" y2="340" stroke="#a0a4b0" stroke-width="1"/>
+
+  <!-- Car shadow ellipse -->
+  <ellipse cx="400" cy="344" rx="310" ry="16" fill="#00000028"/>
+
+  <!-- === CAR BODY === -->
+  <g filter="url(#dropshadow)">
+    <!-- Lower body sill / rocker panel -->
+    <rect x="95" y="286" width="610" height="54" rx="6" fill="#1e2838"/>
+
+    <!-- Main door panels -->
+    <rect x="100" y="230" width="600" height="60" rx="4" fill="url(#body)"/>
+
+    <!-- Rear trunk -->
+    <path d="M640 230 L700 235 Q718 238 720 255 L720 290 L640 290 Z" fill="url(#body)"/>
+
+    <!-- Front hood / engine -->
+    <path d="M80 230 L160 220 L160 290 L80 290 Q68 290 68 278 L68 255 Q68 230 80 230 Z" fill="url(#body)"/>
+
+    <!-- Cabin / A-pillar to C-pillar arc -->
+    <path d="M185 230 Q205 175 240 158 L540 158 Q575 175 600 230 Z" fill="url(#roof)"/>
+
+    <!-- Window surround -->
+    <path d="M198 226 Q218 178 248 164 L532 164 Q562 178 582 226 Z" fill="#1c2530" opacity="0.95"/>
+
+    <!-- Front windshield -->
+    <path d="M204 222 Q226 180 252 167 L300 167 L305 222 Z" fill="url(#glass)"/>
+    <!-- Windshield reflection -->
+    <path d="M210 200 Q225 182 244 172 L258 172 L252 195 Z" fill="#ffffff" opacity="0.22"/>
+
+    <!-- Rear windshield -->
+    <path d="M562 222 Q566 180 548 167 L507 167 L500 222 Z" fill="url(#glass)" opacity="0.85"/>
+
+    <!-- Side windows -->
+    <rect x="315" y="167" width="108" height="55" rx="2" fill="url(#glass)"/>
+    <rect x="434" y="167" width="58" height="55" rx="2" fill="url(#glass)" opacity="0.88"/>
+
+    <!-- Window top chrome trim -->
+    <path d="M248 164 L532 164" stroke="#c8d0d8" stroke-width="2.5" fill="none"/>
+
+    <!-- Door lines (panel gaps) -->
+    <line x1="312" y1="230" x2="312" y2="284" stroke="#18232f" stroke-width="2" opacity="0.7"/>
+    <line x1="430" y1="230" x2="430" y2="284" stroke="#18232f" stroke-width="2" opacity="0.7"/>
+    <line x1="500" y1="230" x2="500" y2="284" stroke="#18232f" stroke-width="2" opacity="0.7"/>
+
+    <!-- Door handles -->
+    <rect x="336" y="258" width="38" height="7" rx="3.5" fill="#8898a8"/>
+    <rect x="336" y="258" width="38" height="7" rx="3.5" fill="url(#highlight)" opacity="0.4"/>
+    <rect x="453" y="258" width="38" height="7" rx="3.5" fill="#8898a8"/>
+
+    <!-- Body highlight strip (upper shoulder) -->
+    <path d="M105 238 Q390 228 695 234" stroke="#c8d8e8" stroke-width="3.5" fill="none" opacity="0.55"/>
+    <!-- Lower body accent line -->
+    <path d="M100 278 Q390 272 700 276" stroke="#404858" stroke-width="2" fill="none" opacity="0.6"/>
+
+    <!-- Front fascia / bumper -->
+    <path d="M68 255 Q62 256 60 262 L58 278 Q58 292 68 294 L80 294 L80 230 Q68 230 68 255 Z" fill="#5a6878"/>
+    <!-- Headlight housing -->
+    <rect x="64" y="230" width="52" height="22" rx="5" fill="#d8e4f0" opacity="0.9"/>
+    <rect x="67" y="233" width="46" height="16" rx="4" fill="#f5f0c0" opacity="0.75"/>
+    <!-- DRL strip -->
+    <rect x="65" y="252" width="48" height="5" rx="2.5" fill="#f0f8ff" opacity="0.85"/>
+    <!-- Front grille -->
+    <rect x="62" y="264" width="26" height="20" rx="4" fill="#181e28"/>
+    <line x1="68" y1="267" x2="84" y2="267" stroke="#2a3440" stroke-width="1.5"/>
+    <line x1="68" y1="273" x2="84" y2="273" stroke="#2a3440" stroke-width="1.5"/>
+    <line x1="68" y1="279" x2="84" y2="279" stroke="#2a3440" stroke-width="1.5"/>
+
+    <!-- Rear fascia -->
+    <path d="M732 255 Q738 256 740 262 L742 278 Q742 292 732 294 L720 294 L720 230 Q732 230 732 255 Z" fill="#5a6878"/>
+    <!-- Taillight -->
+    <rect x="686" y="233" width="50" height="20" rx="4" fill="#cc2222" opacity="0.88"/>
+    <rect x="689" y="236" width="44" height="14" rx="3" fill="#ff4444" opacity="0.7"/>
+    <rect x="686" y="256" width="38" height="10" rx="3" fill="#ff8888" opacity="0.6"/>
+
+    <!-- Wheel arches -->
+    <path d="M88 340 Q88 290 152 290 Q216 290 216 340" fill="#1c2838"/>
+    <path d="M584 340 Q584 290 648 290 Q712 290 712 340" fill="#1c2838"/>
+
+    <!-- Under-body -->
+    <rect x="214" y="316" width="370" height="24" rx="0" fill="#1a2230"/>
+  </g>
+
+  <!-- REAR WHEEL -->
+  <circle cx="648" cy="342" r="62" fill="#1a1c22"/>
+  <circle cx="648" cy="342" r="53" fill="url(#wheelRim)"/>
+  <!-- 5-spoke rim -->
+  <g stroke="#c0c4cc" stroke-width="7" stroke-linecap="round">
+    <line x1="648" y1="289" x2="648" y2="310"/>
+    <line x1="648" y1="374" x2="648" y2="395"/>
+    <line x1="595" y1="342" x2="616" y2="342"/>
+    <line x1="680" y1="342" x2="701" y2="342"/>
+    <line x1="612" y1="306" x2="626" y2="320"/>
+    <line x1="670" y1="364" x2="684" y2="378"/>
+    <line x1="684" y1="306" x2="670" y2="320"/>
+    <line x1="626" y1="364" x2="612" y2="378"/>
+  </g>
+  <circle cx="648" cy="342" r="20" fill="url(#hubcap)"/>
+  <circle cx="648" cy="342" r="10" fill="#404850"/>
+  <circle cx="648" cy="335" r="5" fill="#c8ccd4" opacity="0.6"/>
+
+  <!-- FRONT WHEEL -->
+  <circle cx="152" cy="342" r="62" fill="#1a1c22"/>
+  <circle cx="152" cy="342" r="53" fill="url(#wheelRim)"/>
+  <g stroke="#c0c4cc" stroke-width="7" stroke-linecap="round">
+    <line x1="152" y1="289" x2="152" y2="310"/>
+    <line x1="152" y1="374" x2="152" y2="395"/>
+    <line x1="99" y1="342" x2="120" y2="342"/>
+    <line x1="184" y1="342" x2="205" y2="342"/>
+    <line x1="116" y1="306" x2="130" y2="320"/>
+    <line x1="174" y1="364" x2="188" y2="378"/>
+    <line x1="188" y1="306" x2="174" y2="320"/>
+    <line x1="130" y1="364" x2="116" y2="378"/>
+  </g>
+  <circle cx="152" cy="342" r="20" fill="url(#hubcap)"/>
+  <circle cx="152" cy="342" r="10" fill="#404850"/>
+  <circle cx="152" cy="335" r="5" fill="#c8ccd4" opacity="0.6"/>
+</svg>
